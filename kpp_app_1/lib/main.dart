@@ -1,13 +1,33 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'firebase_options.dart';
 import 'theme/app_theme.dart';
+import 'data/auth_repository.dart';
 import 'screens/register_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/forgot_password_step1_screen.dart';
 import 'screens/forgot_password_step2_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/edit_profile_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
+
   runApp(const JobTrackerApp());
 }
 
@@ -20,54 +40,50 @@ class JobTrackerApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Job Search Tracker',
       theme: AppTheme.lightTheme,
-      home: const MainNavigationWrapper(),
+      navigatorObservers: [
+        FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
+      ],
+      home: const AuthGate(),
+      routes: {
+        '/register': (context) => const RegisterScreen(),
+        '/login': (context) => const LoginScreen(),
+        '/forgot_step1': (context) => const ForgotPasswordStep1Screen(),
+        '/forgot_step2': (context) => const ForgotPasswordStep2Screen(),
+        '/home': (context) => const HomeScreen(),
+        '/profile': (context) => const ProfileScreen(),
+        '/edit_profile': (context) => const EditProfileScreen(),
+      },
     );
   }
 }
 
-class MainNavigationWrapper extends StatefulWidget {
-  const MainNavigationWrapper({super.key});
-
-  @override
-  State<MainNavigationWrapper> createState() => _MainNavigationWrapperState();
-}
-
-class _MainNavigationWrapperState extends State<MainNavigationWrapper> {
-  String _currentScreen = 'register';
-
-  void _navigateTo(String screenKey) {
-    setState(() {
-      _currentScreen = screenKey;
-    });
-  }
+/// Віджет-ворота (AuthGate) для автоматичного відновлення сеансу авторизації
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Widget activeScreen;
+    final authRepository = AuthRepository();
 
-    switch (_currentScreen) {
-      case 'register':
-        activeScreen = RegisterScreen(onNavigate: _navigateTo);
-        break;
-      case 'login':
-        activeScreen = LoginScreen(onNavigate: _navigateTo);
-        break;
-      case 'forgot_step1':
-        activeScreen = ForgotPasswordStep1Screen(onNavigate: _navigateTo);
-        break;
-      case 'forgot_step2':
-        activeScreen = ForgotPasswordStep2Screen(onNavigate: _navigateTo);
-        break;
-      case 'home':
-        activeScreen = HomeScreen(onNavigate: _navigateTo);
-        break;
-      case 'profile':
-        activeScreen = ProfileScreen(onNavigate: _navigateTo);
-        break;
-      default:
-        activeScreen = RegisterScreen(onNavigate: _navigateTo);
-    }
+    return StreamBuilder<User?>(
+      stream: authRepository.authStateChanges,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
 
-    return activeScreen;
+        // Якщо користувач авторизований -> відкриваємо Головний екран
+        if (snapshot.hasData && snapshot.data != null) {
+          return const HomeScreen();
+        }
+
+        // Якщо не авторизований -> відкриваємо екран входу LoginScreen
+        return const LoginScreen();
+      },
+    );
   }
 }

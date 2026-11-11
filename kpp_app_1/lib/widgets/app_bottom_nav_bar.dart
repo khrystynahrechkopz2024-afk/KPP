@@ -25,13 +25,21 @@ class AppBottomNavBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           _buildNavItem(Icons.home_outlined, Icons.home, 'Головна', selectedIndex == 0, () {
-            if (onNavigate != null) onNavigate!('home');
+            if (onNavigate != null) {
+              onNavigate!('home');
+            } else if (selectedIndex != 0) {
+              Navigator.pushReplacementNamed(context, '/home');
+            }
           }),
           _buildNavItem(Icons.work_outline, Icons.work, 'Вакансії', selectedIndex == 1, () {}),
           _buildNavItem(Icons.apartment_outlined, Icons.apartment, 'Компанії', selectedIndex == 2, () {}),
           _buildNavItem(Icons.calendar_today_outlined, Icons.calendar_today, 'Зустрічі', selectedIndex == 3, () {}),
           _buildNavItem(Icons.person_outline, Icons.person, 'Профіль', selectedIndex == 4, () {
-            if (onNavigate != null) onNavigate!('profile');
+            if (onNavigate != null) {
+              onNavigate!('profile');
+            } else if (selectedIndex != 4) {
+              Navigator.pushReplacementNamed(context, '/profile');
+            }
           }),
         ],
       ),
