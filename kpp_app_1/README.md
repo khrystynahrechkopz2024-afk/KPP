@@ -11,10 +11,29 @@
 
 ## Технології
 
-- Firebase Authentication (email/пароль, відновлення та зміна пароля), Analytics, Crashlytics;
+- Firebase Authentication — реєстрація, вхід, відновлення та зміна пароля;
+- Cloud Firestore — профілі, компанії, вакансії, заявки, співбесіди
+  (синхронізація в реальному часі через Stream);
+- Firebase Storage — резюме кандидатів і фото профілю;
+- Firebase Analytics, Crashlytics;
 - керування станом — `flutter_bloc` (Cubit);
-- локальне збереження — `shared_preferences`;
-- резюме (CV) — вибір файлу `file_picker`, копія в папці застосунку (`path_provider`), перегляд `open_filex`.
+- файли — `file_picker`, `image_picker`, `path_provider`, `open_filex`.
+
+Правила доступу: `firestore.rules`, `storage.rules`.
+
+## Демо-акаунти
+
+Під час першого запуску застосунок у фоні створює демо-акаунти з даними
+(`lib/data/demo/demo_seeder.dart`). Пароль для всіх — `Demo12345`.
+
+| Email | Роль |
+|---|---|
+| hr.brighttech@example.com | роботодавець (BrightTech: кандидати, співбесіди) |
+| jobs.novapay@example.com | роботодавець (NovaPay Systems) |
+| careers.lumen@example.com | роботодавець (Lumen Labs) |
+| olena.koval@example.com | пошукач (заявки на різних етапах, співбесіди) |
+| andrii.melnyk@example.com | пошукач |
+| mariia.shevchuk@example.com | пошукач |
 
 ## Структура `lib/`
 
@@ -24,9 +43,9 @@ lib/
 ├── app.dart                  # MaterialApp, провайдери, вибір екрана за роллю
 ├── core/                     # тема, валідатори, форматування дат, спільні віджети
 ├── data/
+│   ├── demo/                 # створення демо-акаунтів
 │   ├── models/               # Company, Vacancy, JobApplication, Interview, UserProfile
-│   ├── repositories/         # AuthRepository, ProfileRepository, JobBoardRepository
-│   └── local/seed_data.dart  # початковий каталог вакансій
+│   └── repositories/         # Auth, User, JobBoard (Firestore), FileStorage
 ├── logic/                    # Cubit-и та стани (auth, profile, company, vacancies, ...)
 └── ui/
     ├── auth/                 # вхід, реєстрація, відновлення пароля

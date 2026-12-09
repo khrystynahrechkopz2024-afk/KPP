@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:firebase_core/firebase_core.dart';
@@ -5,9 +6,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 
 import 'app.dart';
-import 'data/repositories/auth_repository.dart';
-import 'data/repositories/job_board_repository.dart';
-import 'data/repositories/profile_repository.dart';
+import 'data/demo/demo_seeder.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -25,9 +24,8 @@ Future<void> main() async {
     return true;
   };
 
-  runApp(JobTrackerApp(
-    authRepository: FirebaseAuthRepository(),
-    profileRepository: ProfileRepository(),
-    jobBoardRepository: LocalJobBoardRepository(),
-  ));
+  // Демо-акаунти створюються у фоні один раз (див. DemoSeeder).
+  unawaited(DemoSeeder.runOnce());
+
+  runApp(const JobTrackerApp());
 }
