@@ -1,17 +1,44 @@
-# kpp_app_1
+# Job Tracker (kpp_app_1)
 
-A new Flutter project.
+Кросплатформний застосунок «Трекер пошуку роботи» (Flutter, цільова платформа — Android).
 
-## Getting Started
+Дві ролі, які обираються під час реєстрації:
 
-This project is a starting point for a Flutter application.
+- **Пошукач роботи** — каталог вакансій із пошуком, фільтром і сортуванням, подання заявок,
+  відстеження етапів розгляду, підтвердження співбесід.
+- **Роботодавець** — профіль компанії, публікація та редагування вакансій, перегляд кандидатів,
+  зміна етапів заявок, призначення співбесід.
 
-A few resources to get you started if this is your first Flutter project:
+## Технології
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Firebase Authentication (email/пароль, відновлення та зміна пароля), Analytics, Crashlytics;
+- керування станом — `flutter_bloc` (Cubit);
+- локальне збереження — `shared_preferences`;
+- резюме (CV) — вибір файлу `file_picker`, копія в папці застосунку (`path_provider`), перегляд `open_filex`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Структура `lib/`
+
+```
+lib/
+├── main.dart                 # ініціалізація Firebase і Crashlytics
+├── app.dart                  # MaterialApp, провайдери, вибір екрана за роллю
+├── core/                     # тема, валідатори, форматування дат, спільні віджети
+├── data/
+│   ├── models/               # Company, Vacancy, JobApplication, Interview, UserProfile
+│   ├── repositories/         # AuthRepository, ProfileRepository, JobBoardRepository
+│   └── local/seed_data.dart  # початковий каталог вакансій
+├── logic/                    # Cubit-и та стани (auth, profile, company, vacancies, ...)
+└── ui/
+    ├── auth/                 # вхід, реєстрація, відновлення пароля
+    ├── common/               # профіль, співбесіди, перегляд вакансії
+    ├── seeker/               # екрани пошукача
+    └── employer/             # екрани роботодавця
+```
+
+## Запуск
+
+```bash
+flutter pub get
+flutter run
+flutter test
+```
