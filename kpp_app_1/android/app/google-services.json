@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "295216812838",
+    "project_id": "job-tracker-df6d9",
+    "storage_bucket": "job-tracker-df6d9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:295216812838:android:416a086b00fcdb0db427e7",
+        "android_client_info": {
+          "package_name": "com.example.kpp_app_1"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "295216812838-vvh0up81a4e5a5jm2q0vbaq4l9beh0d9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXOptMTGZ6yl37rbTFVR9FjLxBe5GEmCo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "295216812838-vvh0up81a4e5a5jm2q0vbaq4l9beh0d9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "295216812838-6901vf18511kg8gdv2fm12iltnu94ii4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.kppApp1"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
